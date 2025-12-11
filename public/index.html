@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contador de gastos personales</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fuente moderna y gratis -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-bg">
+    <!-- Fondos animados -->
+    <div class="floating-circle circle-1"></div>
+    <div class="floating-circle circle-2"></div>
+    <div class="floating-circle circle-3"></div>
+
+    <div class="container">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-logo">₲</div>
+          <div class="brand-text">
+            <span class="brand-name">Gastos personales</span>
+            <span class="brand-subtitle">Controla tu dinero día a día</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECCIÓN DE LOGIN / REGISTRO -->
+      <section id="auth-section" class="card auth-card">
+        <div class="auth-grid">
+          <div class="auth-copy">
+            <span class="pill">Tu panel financiero</span>
+            <h2>
+              Inicia sesión y sigue tus <span class="accent">gastos</span> en segundos
+            </h2>
+            <p>
+              Registra ingresos, gastos y visualiza tu saldo al instante. Sin complicaciones, solo lo importante.
+            </p>
+          </div>
+
+          <div class="auth-forms">
+            <!-- Pestañas para escoger login o registro -->
+            <div class="auth-tabs">
+              <button type="button" id="tab-login" class="auth-tab auth-tab--active">
+                Iniciar sesión
+              </button>
+              <button type="button" id="tab-register" class="auth-tab">
+                Crear cuenta
+              </button>
+            </div>
+
+            <!-- BLOQUE LOGIN -->
+            <div class="auth-block" id="login-block">
+              <h3>Iniciar sesión</h3>
+
+              <form id="login-form">
+                <div class="form-group">
+                  <label for="login-email">Correo</label>
+                  <input
+                    id="login-email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="login-password">Contraseña</label>
+                  <input
+                    id="login-password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                  />
+                </div>
+                <button type="submit">Entrar</button>
+              </form>
+            </div>
+
+            <!-- BLOQUE REGISTRO -->
+            <div class="auth-block auth-block-secondary" id="register-block">
+              <h3>Crear cuenta</h3>
+              <p class="auth-helper">
+                Crea una cuenta para guardar tus movimientos y ver tu historial en cualquier momento.
+              </p>
+
+              <form id="register-form">
+                <div class="form-group">
+                  <label for="reg-name">Nombre</label>
+                  <input
+                    id="reg-name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="reg-email">Correo</label>
+                  <input
+                    id="reg-email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="reg-password">Contraseña</label>
+                  <input
+                    id="reg-password"
+                    type="password"
+                    autocomplete="new-password"
+                    required
+                  />
+                </div>
+                <button type="submit">Registrarse</button>
+              </form>
+            </div>
+
+            <p id="auth-message" class="message"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN DE LA APP (solo se ve si el usuario está logueado) -->
+      <section id="app-section" style="display:none;">
+
+        <!-- Barra de usuario -->
+        <div class="card user-bar">
+          <div class="user-info">
+            <span class="user-avatar">👋</span>
+            <div>
+              <p id="user-greeting"></p>
+              <span class="user-caption">Tu resumen de hoy</span>
+            </div>
+          </div>
+          <button id="logout-btn" class="secondary-btn">Cerrar sesión</button>
+        </div>
+
+        <!-- Resumen -->
+        <section class="summary">
+          <div class="card summary-card ingresos">
+            <div class="summary-label">Ingresos</div>
+            <p id="total-ingresos" class="summary-value">$0.00</p>
+          </div>
+          <div class="card summary-card gastos">
+            <div class="summary-label">Gastos</div>
+            <p id="total-gastos" class="summary-value">$0.00</p>
+          </div>
+          <div class="card summary-card saldo">
+            <div class="summary-label">Saldo</div>
+            <p id="saldo-total" class="summary-value">$0.00</p>
+          </div>
+        </section>
+
+        <!-- Formulario de movimientos -->
+        <section class="card form-card">
+          <div class="form-card-header">
+            <h2>Registrar movimiento</h2>
+            <p class="form-caption">
+              Añade ingresos y gastos para mantener tu saldo actualizado.
+            </p>
+          </div>
+
+          <form id="movement-form">
+            <div class="form-group">
+              <label for="type">Tipo</label>
+              <select id="type" required>
+                <option value="ingreso">Ingreso</option>
+                <option value="gasto">Gasto</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="amount">Monto</label>
+              <input id="amount" type="number" min="0" step="0.01" required />
+            </div>
+
+            <div class="form-group">
+              <label for="category">Categoría</label>
+              <input
+                id="category"
+                type="text"
+                placeholder="Comida, Uber, Renta..."
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="description">Descripción</label>
+              <input
+                id="description"
+                type="text"
+                placeholder="Opcional"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="date">Fecha</label>
+              <input id="date" type="date" />
+            </div>
+
+            <button type="submit">Agregar movimiento</button>
+          </form>
+        </section>
+
+        <!-- Lista -->
+        <section class="card table-card">
+          <div class="table-header">
+            <h2>Historial de movimientos</h2>
+            <p class="table-caption">Administra tus gastos e ingresos recientes.</p>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Monto</th>
+                  <th>Categoría</th>
+                  <th>Descripción</th>
+                  <th>Fecha</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="movement-table-body">
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

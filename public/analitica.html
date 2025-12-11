@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Analítica de movimientos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-bg">
+    <div class="floating-circle circle-1"></div>
+    <div class="floating-circle circle-2"></div>
+    <div class="floating-circle circle-3"></div>
+
+    <div class="container">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-logo">₲</div>
+          <div class="brand-text">
+            <span class="brand-name">Gastos personales</span>
+            <span class="brand-subtitle">Analítica de movimientos</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Cabecera analítica -->
+      <section class="card analytics-top">
+        <div class="analytics-title-group">
+          <span id="type-badge" class="type-badge">Tipo</span>
+          <h1 id="analytics-title">Gráfica</h1>
+          <p id="analytics-caption" class="analytics-caption">
+            Cargando descripción…
+          </p>
+        </div>
+        <div class="analytics-user-group">
+          <p id="analytics-user" class="analytics-user"></p>
+
+          <!-- 🔁 Botón corregido: vuelve a index.html -->
+          <button
+            id="back-btn"
+            class="secondary-btn"
+            onclick="window.location.href='index.html'"
+          >
+            ← Volver al panel
+          </button>
+        </div>
+      </section>
+
+      <!-- Filtros -->
+      <section class="card analytics-filters">
+        <div class="filter-group">
+          <label for="month-select">Mes</label>
+          <select id="month-select"></select>
+        </div>
+        <div class="filter-group">
+          <label for="year-select">Año</label>
+          <select id="year-select"></select>
+        </div>
+      </section>
+
+      <!-- Gráfica -->
+      <section class="card analytics-chart-card">
+        <div class="chart-wrapper">
+          <canvas id="movements-chart"></canvas>
+        </div>
+        <p id="no-data-msg" class="no-data-msg" style="display:none;">
+          No hay movimientos para este mes.
+        </p>
+        <div class="analytics-summary">
+          <p id="total-month" class="analytics-summary-item">
+            Total del mes: $0.00
+          </p>
+          <p id="max-day" class="analytics-summary-item">
+            Día con mayor movimiento: -
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Chart.js (gratis desde CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lógica de esta página -->
+  <script src="charts.js"></script>
+</body>
+</html>
